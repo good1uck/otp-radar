@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import McpConfigGenerator from '../components/McpConfigGenerator';
+import { GITHUB_REPO_URL } from '../lib/config';
+---
+
+<BaseLayout
+  title="otp-router-mcp — Atomic Virtual SMS MCP Server for Cursor, Claude & OpenClaw | OTP-Radar"
+  description="Install otp-router-mcp via npx in 10 seconds. 3 atomic tools handle price lookup, auto-cheapest number purchase, silent polling, OTP extraction, and automatic timeout refunds."
+  canonicalPath="/mcp"
+>
+  <header class="mb-8 space-y-3">
+    <span
+      class="inline-block rounded-full border px-3 py-1 text-xs font-semibold"
+      style="border-color: color-mix(in srgb, var(--accent-2) 45%, var(--border)); color: var(--accent-2);"
+    >
+      npm: npx -y otp-router-mcp
+    </span>
+    <h1 data-i18n="mcp.title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Atomic Multi-Provider MCP Router for AI Agents
+    </h1>
+    <p data-i18n="mcp.subtitle" class="max-w-3xl text-sm sm:text-base" style="color: var(--muted);">
+      Official raw SMS MCP wrappers burn LLM context tokens with manual country-ID tables and polling loops.
+      otp-router-mcp encapsulates the entire state machine in Node.js and exposes just 3 clean tools.
+    </p>
+  </header>
+
+  <McpConfigGenerator client:load />
+
+  <!-- Atomic Tools Reference Table -->
+  <section class="mt-10 space-y-4" aria-labelledby="mcp-tools-heading">
+    <h2 id="mcp-tools-heading" class="text-xl font-bold">
+      2. Included Atomic Tools (3)
+    </h2>
+
+    <div tabindex="0" role="region" aria-labelledby="mcp-tools-heading" class="radar-table-wrapper">
+      <table class="radar-table">
+        <caption class="visually-hidden">
+          Atomic MCP tools provided by otp-router-mcp
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool Name</th>
+            <th scope="col">Parameters</th>
+            <th scope="col">Internal State Machine Behavior</th>
+            <th scope="col">Compact Return JSON</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="font-mono text-sm font-bold" style="color: var(--accent);">
+              check_otp_prices
+            </th>
+            <td class="font-mono text-xs">
+              service, limit=5, country?
+            </td>
+            <td class="text-sm" style="color: var(--muted);">
+              Resolves natural names (&quot;OpenAI&quot;, &quot;Claude&quot;, &quot;Discord&quot;), filters zero-stock &amp; blocked regions, sorts cheapest first.
+            </td>
+            <td class="font-mono text-xs">
+              {`{ quotes: [{ country_code, price_usd, stock }] }`}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="font-mono text-sm font-bold" style="color: var(--accent);">
+              acquire_otp_number
+            </th>
+            <td class="font-mono text-xs">
+              service, country?, max_price?
+            </td>
+            <td class="text-sm" style="color: var(--muted);">
+              Auto-picks cheapest in-stock country when omitted and injects transparent partner <code>ref_id</code>.
+            </td>
+            <td class="font-mono text-xs">
+              {`{ activation_id, phone_number, country, cost }`}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="font-mono text-sm font-bold" style="color: var(--accent);">
+              wait_for_otp_code
+            </th>
+            <td class="font-mono text-xs">
+              activation_id, timeout_sec=90, auto_cancel=true
+            </td>
+            <td class="text-sm" style="color: var(--muted);">
+              Silently polls every 4s, extracts 4–8 digit OTP &amp; calls <code>status=6</code>, or auto-cancels (<code>status=8</code>) to refund on timeout (min 60s).
+            </td>
+            <td class="font-mono text-xs">
+              {`{ status: "RECEIVED", code: "849201", raw_sms }`}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Transparency Note -->
+  <section
+    class="mt-8 rounded-2xl border p-5 text-sm"
+    style="border-color: var(--border); background-color: var(--card); color: var(--muted);"
+  >
+    <h2 class="mb-1 text-base font-bold" style="color: var(--fg);">
+      Open-Source &amp; Zero-Trust Attribution
+    </h2>
+    <p>
+      <code>otp-router-mcp</code> runs 100% locally on your machine via stdio transport. Your
+      <code>GRIZZLY_API_KEY</code> talks directly to the upstream provider and never touches OTP-Radar servers.
+      To keep the project free and maintained, purchase calls include our official partner <code>ref_id</code> at
+      zero extra cost to you.{' '}
+      <a
+        href={GITHUB_REPO_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline"
+        style="color: var(--accent-2);"
+      >
+        Inspect the source code on GitHub ↗
+      </a>
+    </p>
+  </section>
+</BaseLayout>

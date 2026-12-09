@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LivePriceRadar from '../components/LivePriceRadar';
+import {
+  SERVICES,
+  type ServiceCategory,
+} from '@otp-radar/core';
+import { getInitialPriceSnapshot } from '../lib/snapshot';
+
+const initialSnapshot = getInitialPriceSnapshot();
+
+const categories: ServiceCategory[] = [
+  'AI & LLM',
+  'Cloud & Dev',
+  'Messaging & Social',
+  'Fintech & Payments',
+  'Commerce & Lifestyle',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'OTP-Radar',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web, CLI, MCP',
+  description:
+    'Live multi-provider virtual SMS number price comparison, zero-trust BYOK auto-retry console, and atomic MCP router for AI agents.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<BaseLayout
+  title="OTP-Radar — Live Virtual SMS Prices, BYOK Rapid Console & Atomic MCP Router"
+  description="Compare live virtual phone number prices & stock for OpenAI, Claude, Discord, Telegram, AWS, and 50+ global developer services. Includes zero-trust BYOK auto-retry console and npx otp-router-mcp."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero Section -->
+  <section class="mb-8 space-y-5">
+    <div class="flex flex-wrap items-center gap-2">
+      <span
+        data-i18n="home.badge"
+        class="rounded-full border px-3 py-1 text-xs font-semibold"
+        style="border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); color: var(--accent);"
+      >
+        50 Global Services · Zero Fund Custody · Open-Source MCP
+      </span>
+    </div>
+
+    <div class="max-w-3xl space-y-3">
+      <h1 data-i18n="home.title" class="text-3xl font-extrabold tracking-tight sm:text-5xl">
+        Real-Time Virtual SMS Price Radar &amp; BYOK Auto-Retry Console
+      </h1>
+      <p data-i18n="home.subtitle" class="text-base sm:text-lg" style="color: var(--muted);">
+        Find the cheapest in-stock country for overseas QA testing &amp; AI agent workflows in seconds.
+        Skip slow dashboards with our zero-trust BYOK console or plug directly into Cursor &amp; Claude via
+        npx -y otp-router-mcp.
+      </p>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-3">
+      <a
+        href="/console"
+        class="group rounded-xl border p-4 no-underline transition-colors"
+        style="border-color: var(--border); background-color: var(--card);"
+      >
+        <div data-i18n="home.card1.title" class="text-sm font-bold" style="color: var(--accent);">BYOK Rapid Console →</div>
+        <p data-i18n="home.card1.desc" class="mt-1 text-xs" style="color: var(--muted);">
+          Keys stay in localStorage. Auto-cancels &amp; rotates countries on timeout with audio + desktop alerts.
+        </p>
+      </a>
+      <a
+        href="/mcp"
+        class="group rounded-xl border p-4 no-underline transition-colors"
+        style="border-color: var(--border); background-color: var(--card);"
+      >
+        <div data-i18n="home.card2.title" class="text-sm font-bold" style="color: var(--accent-2);">Atomic MCP Router →</div>
+        <p data-i18n="home.card2.desc" class="mt-1 text-xs" style="color: var(--muted);">
+          3 clean tools for Cursor, Claude Desktop &amp; OpenClaw. Silent polling &amp; OTP extraction in Node.js.
+        </p>
+      </a>
+      <div
+        class="rounded-xl border p-4"
+        style="border-color: var(--border); background-color: var(--card);"
+      >
+        <div data-i18n="home.card3.title" class="text-sm font-bold" style="color: var(--fg);">Transparent 0% Markup</div>
+        <p data-i18n="home.card3.desc" class="mt-1 text-xs" style="color: var(--muted);">
+          Direct upstream rates. We earn an official partner ref_id rebate at zero extra cost to you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Price Radar Island -->
+  <LivePriceRadar client:load initialSnapshot={initialSnapshot} />
+
+  <!-- Programmatic SEO Directory: All 50 Curated Services -->
+  <section class="mt-14 space-y-6" aria-labelledby="directory-heading">
+    <div class="border-t pt-10" style="border-color: var(--border);">
+      <h2 id="directory-heading" class="text-2xl font-bold tracking-tight">
+        All 50 Tracked Services — Real-Time Price Pages
+      </h2>
+      <p class="mt-1 text-sm" style="color: var(--muted);">
+        Dedicated server-rendered comparison pages with live top-5 cheapest countries, stock counts, and compliance QA guides.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {categories.map((cat) => {
+        const items = SERVICES.filter((s) => s.category === cat);
+        return (
+          <div
+            class="rounded-2xl border p-5"
+            style="border-color: var(--border); background-color: var(--card);"
+          >
+            <h3 class="mb-3 text-sm font-bold uppercase tracking-wider" style="color: var(--accent);">
+              {cat} ({items.length})
+            </h3>
+            <ul class="space-y-1.5 text-sm">
+              {items.map((svc) => {
+                const best = initialSnapshot.quotesByService[svc.slug]?.[0];
+                return (
+                  <li class="flex items-center justify-between gap-2">
+                    <a
+                      href={`/price/${svc.slug}`}
+                      class="no-underline hover:underline"
+                      style="color: var(--fg);"
+                    >
+                      {svc.name}
+                    </a>
+                    {best && (
+                      <span class="tabular-nums font-mono text-xs" style="color: var(--muted);">
+                        from ${best.priceUsd.toFixed(2)}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

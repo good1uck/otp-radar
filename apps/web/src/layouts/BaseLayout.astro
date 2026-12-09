@@ -1,0 +1,204 @@
+---
+import '../styles/global.css';
+import { GITHUB_REPO_URL, SITE_NAME, SITE_URL } from '../lib/config';
+import { STATIC_I18N } from '../lib/i18n';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath = '/', jsonLd } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <header
+      class="sticky top-0 z-30 border-b backdrop-blur-md"
+      style="border-color: var(--border); background-color: color-mix(in srgb, var(--bg) 88%, transparent);"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a
+          href="/"
+          class="flex items-center gap-2.5 font-semibold tracking-tight no-underline"
+          style="color: var(--fg);"
+        >
+          <span
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-slate-950"
+            style="background: linear-gradient(135deg, var(--accent), var(--accent-2));"
+            aria-hidden="true"
+          >
+            OR
+          </span>
+          <span class="text-base sm:text-lg">{SITE_NAME}</span>
+          <span
+            class="hidden rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-block"
+            style="background-color: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent);"
+          >
+            LIVE
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
+          <a
+            href="/"
+            data-i18n="nav.radar"
+            aria-current={currentPath === '/' ? 'page' : undefined}
+            class="rounded-lg px-2.5 py-1.5 text-sm font-medium no-underline transition-colors sm:px-3"
+            style={
+              currentPath === '/'
+                ? 'background-color: var(--elevated); color: var(--fg);'
+                : 'color: var(--muted);'
+            }
+          >
+            Price Radar
+          </a>
+          <a
+            href="/console"
+            data-i18n="nav.console"
+            aria-current={currentPath.startsWith('/console') ? 'page' : undefined}
+            class="rounded-lg px-2.5 py-1.5 text-sm font-medium no-underline transition-colors sm:px-3"
+            style={
+              currentPath.startsWith('/console')
+                ? 'background-color: var(--elevated); color: var(--fg);'
+                : 'color: var(--muted);'
+            }
+          >
+            BYOK Console
+          </a>
+          <a
+            href="/mcp"
+            data-i18n="nav.mcp"
+            aria-current={currentPath.startsWith('/mcp') ? 'page' : undefined}
+            class="rounded-lg px-2.5 py-1.5 text-sm font-medium no-underline transition-colors sm:px-3"
+            style={
+              currentPath.startsWith('/mcp')
+                ? 'background-color: var(--elevated); color: var(--fg);'
+                : 'color: var(--muted);'
+            }
+          >
+            MCP Router
+          </a>
+
+          <button
+            id="lang-toggle-btn"
+            type="button"
+            aria-label="Switch language between English and Chinese"
+            class="cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors"
+            style="border-color: var(--border); background-color: var(--elevated); color: var(--fg);"
+          >
+            中文
+          </button>
+
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden rounded-lg border px-3 py-1.5 text-sm font-medium no-underline sm:inline-block"
+            style="border-color: var(--border); color: var(--muted);"
+          >
+            GitHub ↗
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <slot />
+    </main>
+
+    <footer class="mt-12 border-t py-8 text-sm" style="border-color: var(--border); color: var(--muted);">
+      <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="space-y-1">
+          <p class="font-medium" style="color: var(--fg);" data-i18n="footer.title">
+            {SITE_NAME} — Open-Source Virtual SMS Price Radar, BYOK Console &amp; Atomic MCP Router
+          </p>
+          <p class="text-xs" data-i18n="footer.disclosure">
+            Zero fund custody · BYOK API keys stay strictly in browser localStorage · Free forever, funded via official partner ref_id attribution at zero extra cost to users.
+          </p>
+          <p class="text-xs" data-i18n="footer.compliance">
+            Compliance: Built strictly for automated QA testing, overseas developer sandboxes, and privacy isolation. Domestic real-name services and regions are excluded.
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-4 text-xs">
+          <a href="/price/openai" class="hover:underline" style="color: var(--muted);">OpenAI</a>
+          <a href="/price/claude" class="hover:underline" style="color: var(--muted);">Claude</a>
+          <a href="/console" data-i18n="nav.console" class="hover:underline" style="color: var(--muted);">BYOK Console</a>
+          <a href="/mcp" class="hover:underline" style="color: var(--muted);">npx otp-router-mcp</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ STATIC_I18N }}>
+      (function () {
+        const STORAGE_KEY = 'otpradar_lang';
+        const EVENT_NAME = 'otpradar:langchange';
+
+        function detectLang() {
+          try {
+            const p = new URLSearchParams(window.location.search).get('lang');
+            if (p === 'zh' || p === 'en') return p;
+            const saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === 'zh' || saved === 'en') return saved;
+          } catch {}
+          return 'en';
+        }
+
+        function applyStaticLang(lang) {
+          const dict = STATIC_I18N[lang] || STATIC_I18N.en;
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (key && dict[key]) el.textContent = dict[key];
+          });
+          const btn = document.getElementById('lang-toggle-btn');
+          if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
+        }
+
+        const initial = detectLang();
+        applyStaticLang(initial);
+
+        window.addEventListener(EVENT_NAME, (e) => {
+          if (e && (e.detail === 'zh' || e.detail === 'en')) {
+            applyStaticLang(e.detail);
+          }
+        });
+
+        const btn = document.getElementById('lang-toggle-btn');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const current = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
+            const next = current === 'zh' ? 'en' : 'zh';
+            try {
+              window.localStorage.setItem(STORAGE_KEY, next);
+            } catch {}
+            applyStaticLang(next);
+            window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: next }));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

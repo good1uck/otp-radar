@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "pnpm --filter @otp-radar/core build && pnpm --filter @otp-radar/web build",
+  "outputDirectory": "apps/web/.vercel/output"
+}

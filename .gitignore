@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.wrangler/
+.dev.vars
+.env
+.env.local
+**/.env
+**/.env.local
+**/.vercel/
+key.txt
+*.key
+grizzly-ref-id-proof.zip
+*.log
+.DS_Store
+coverage/

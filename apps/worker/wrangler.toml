@@ -1,0 +1,23 @@
+name = "otp-radar-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[triggers]
+# Sync read-only upstream prices every 15 minutes into KV
+crons = ["*/15 * * * *"]
+
+[vars]
+REF_ID = "juzhihao"
+GRIZZLY_BASE_URL = "https://api.grizzlysms.com/stubs/handler_api.php"
+ALLOWED_ORIGINS = "*"
+
+# Bind KV namespace in Cloudflare Dashboard or via `wrangler kv namespace create PRICES_KV`
+# [[kv_namespaces]]
+# binding = "PRICES_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Optional V1 Telemetry D1 database (`wrangler d1 create otp-radar-telemetry`)
+# [[d1_databases]]
+# binding = "TELEMETRY_DB"
+# database_name = "otp-radar-telemetry"
+# database_id = "YOUR_D1_DATABASE_ID"

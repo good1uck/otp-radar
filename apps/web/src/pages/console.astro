@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ByokConsole from '../components/ByokConsole';
+import { getInitialPriceSnapshot } from '../lib/snapshot';
+
+const initialSnapshot = getInitialPriceSnapshot();
+---
+
+<BaseLayout
+  title="BYOK Rapid OTP Console — Auto-Retry & Instant Refund | OTP-Radar"
+  description="Bring your own Grizzly SMS API key (stored strictly in localStorage) for lightning-fast virtual SMS OTP verification with 60s-120s timeout auto-cancel, country rotation, and browser alerts."
+  canonicalPath="/console"
+>
+  <header class="mb-6 space-y-2">
+    <h1 data-i18n="console.title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      BYOK Rapid Verification Console
+    </h1>
+    <p data-i18n="console.subtitle" class="max-w-3xl text-sm sm:text-base" style="color: var(--muted);">
+      Skip clunky provider dashboards. Auto-pick the cheapest in-stock country, automatically cancel
+      &amp; refund stuck numbers on timeout, and receive instant OTP extraction with chime + desktop notifications.
+    </p>
+  </header>
+
+  <ByokConsole client:load initialSnapshot={initialSnapshot} />
+</BaseLayout>
