@@ -1,5 +1,5 @@
 export const SITE_NAME = 'OTP-Radar';
-export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://otpradar.dev';
+export const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://otp-radar.vercel.app';
 export const API_BASE_URL = import.meta.env.PUBLIC_API_BASE_URL || '';
 export const GITHUB_REPO_URL =
   import.meta.env.PUBLIC_GITHUB_URL || 'https://github.com/good1uck/otp-radar';
